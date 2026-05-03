@@ -1,0 +1,394 @@
+```javascript
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
+import { X, ArrowRight, Minus, Mail, Phone, MessageCircle, Play, Maximize2, MapPin, Zap, Cpu } from 'lucide-react';
+
+// --- 作品数据配置 ---
+const PROJECTS_DATA = [
+  { 
+    id: 1, 
+    anchor: "ip-design",
+    title: "IP设计", 
+    category: "品牌角色", 
+    year: "2024", 
+    img: "https://raw.githubusercontent.com/lqing955-hash/portfolio-1234/main/wangye/4.png",
+    description: "专注于品牌人格化的视觉呈现。通过提取品牌核心基因，打造具有强辨识度与情感连接的角色系统，赋予品牌鲜活的生命力。",
+    tags: ["角色开发", "三维渲染", "周边延展"],
+    theme: "light",
+    details: [
+      "https://raw.githubusercontent.com/lqing955-hash/portfolio-1234/main/wangye/4.png",
+      "https://raw.githubusercontent.com/lqing955-hash/portfolio-1234/main/wangye/6.png",
+      "https://raw.githubusercontent.com/lqing955-hash/portfolio-1234/main/wangye/5.png",
+      "https://raw.githubusercontent.com/lqing955-hash/portfolio-1234/main/wangye/37.png",
+      "https://raw.githubusercontent.com/lqing955-hash/portfolio-1234/main/wangye/10.png",
+      "https://raw.githubusercontent.com/lqing955-hash/portfolio-1234/main/wangye/11.png",
+      "https://raw.githubusercontent.com/lqing955-hash/portfolio-1234/main/wangye/13.png",
+      "https://raw.githubusercontent.com/lqing955-hash/portfolio-1234/main/wangye/14.png",
+      "https://raw.githubusercontent.com/lqing955-hash/portfolio-1234/main/wangye/15.png",
+      "https://raw.githubusercontent.com/lqing955-hash/portfolio-1234/main/wangye/17.png"
+    ]
+  },
+  { 
+    id: 2, 
+    anchor: "brand-design",
+    title: "品牌设计", 
+    category: "视觉系统", 
+    year: "2023", 
+    img: "https://raw.githubusercontent.com/lqing955-hash/portfolio-1234/main/wangye/35.png",
+    description: "构建完整的品牌视觉识别系统。通过理性逻辑与感性美学的结合，提升品牌在市场中的传播效能与视觉溢价。",
+    tags: ["标志设计", "VIS系统", "品牌手册"],
+    theme: "dark",
+    details: [
+      "https://raw.githubusercontent.com/lqing955-hash/portfolio-1234/main/wangye/35.png",
+      "https://raw.githubusercontent.com/lqing955-hash/portfolio-1234/main/wangye/18.png",
+      "https://raw.githubusercontent.com/lqing955-hash/portfolio-1234/main/wangye/16.png",
+      "https://raw.githubusercontent.com/lqing955-hash/portfolio-1234/main/wangye/27.png",
+      "https://raw.githubusercontent.com/lqing955-hash/portfolio-1234/main/wangye/28.png",
+      "https://raw.githubusercontent.com/lqing955-hash/portfolio-1234/main/wangye/29.png",
+      "https://raw.githubusercontent.com/lqing955-hash/portfolio-1234/main/wangye/30.png",
+      "https://raw.githubusercontent.com/lqing955-hash/portfolio-1234/main/wangye/31.png"
+    ]
+  },
+  { 
+    id: 3, 
+    anchor: "pack-design",
+    title: "包装设计", 
+    category: "产品造型", 
+    year: "2023", 
+    img: "https://raw.githubusercontent.com/lqing955-hash/portfolio-1234/main/wangye/36.png",
+    description: "包装不仅是保护，更是品牌与消费者沟通的第一触点。我们关注材质工艺与开启体验。",
+    tags: ["结构设计", "材质工艺"],
+    theme: "dark",
+    details: [
+      "https://raw.githubusercontent.com/lqing955-hash/portfolio-1234/main/wangye/36.png",
+      "https://raw.githubusercontent.com/lqing955-hash/portfolio-1234/main/wangye/32.png",
+      "https://raw.githubusercontent.com/lqing955-hash/portfolio-1234/main/wangye/33.png",
+      "https://raw.githubusercontent.com/lqing955-hash/portfolio-1234/main/wangye/22.png",
+      "https://raw.githubusercontent.com/lqing955-hash/portfolio-1234/main/wangye/23.png",
+      "https://raw.githubusercontent.com/lqing955-hash/portfolio-1234/main/wangye/24.png",
+      "https://raw.githubusercontent.com/lqing955-hash/portfolio-1234/main/wangye/25.png"
+    ]
+  },
+  {
+    id: 4,
+    anchor: "other-design",
+    title: "其他设计",
+    category: "综合视觉",
+    year: "2023-2024",
+    img: "https://raw.githubusercontent.com/lqing955-hash/portfolio-1234/main/wangye/34.png",
+    description: "一系列关于平面构成、色彩实验及商业美学的探索性设计作品。",
+    tags: ["视觉探索", "平面设计", "实验性"],
+    theme: "light",
+    details: [
+      "https://raw.githubusercontent.com/lqing955-hash/portfolio-1234/main/wangye/34.png",
+      "https://raw.githubusercontent.com/lqing955-hash/portfolio-1234/main/wangye/19.png",
+      "https://raw.githubusercontent.com/lqing955-hash/portfolio-1234/main/wangye/20.png"
+    ]
+  }
+];
+
+const VIDEOS_DATA = [
+  {
+    id: "v1",
+    title: "香水记忆 / Fragrance Memory",
+    category: "AI 全流程影视创作",
+    year: "2024",
+    videoUrl: "https://github.com/lqing955-hash/portfolio-1234/releases/download/ship/default.mp4",
+    cover: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=1200", 
+    description: "一次 AI 前沿技术赋能叙事美学的深度实验。"
+  }
+];
+
+const ScrollingBanner = () => {
+  const words = ["BRANDING", "IP DESIGN", "AI ART", "VISUAL IDENTITY", "PACKAGING", "PHOTOGRAPHY", "GRAPHIC"];
+  const displayWords = [...words, ...words, ...words];
+  
+  return (
+    <div className="w-full overflow-hidden whitespace-nowrap border-y border-zinc-900 py-6 mt-12">
+      <motion.div 
+        className="flex gap-12"
+        animate={{ x: [0, -1200] }}
+        transition={{ duration: 35, repeat: Infinity, ease: "linear" }}
+      >
+        {displayWords.map((word, i) => (
+          <span key={`banner-${word}-${i}`} className="text-zinc-700 text-sm md:text-xl font-light tracking-[0.4em] uppercase flex items-center gap-12">
+            {word} <Minus className="text-zinc-900" size={12} />
+          </span>
+        ))}
+      </motion.div>
+    </div>
+  );
+};
+
+const ImageLightbox = ({ src, onClose }) => (
+  <motion.div 
+    key="lightbox"
+    initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+    onClick={onClose}
+    className="fixed inset-0 z-[600] bg-black/95 flex items-center justify-center p-4 cursor-zoom-out"
+  >
+    <button className="absolute top-8 right-8 text-white/50 hover:text-white transition-colors"><X size={32} /></button>
+    <motion.img 
+      key={`lightbox-img-${src}`}
+      initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
+      src={src} className="max-w-full max-h-full object-contain shadow-2xl"
+      onClick={(e) => e.stopPropagation()}
+    />
+  </motion.div>
+);
+
+const ProjectModal = ({ project, onClose, onNext, onImagePreview }) => {
+  if (!project) return null;
+  const isLightTheme = project.theme === 'light';
+  
+  return (
+    <motion.div 
+      key={`modal-overlay-${project.id}`}
+      initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+      className="fixed inset-0 z-[500] flex justify-end bg-black/80 backdrop-blur-sm"
+      onClick={onClose}
+    >
+      <motion.div 
+        key={`modal-content-${project.id}`}
+        initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }}
+        transition={{ type: "spring", damping: 30, stiffness: 200 }}
+        className={`w-full md:w-[50%] h-full overflow-y-auto shadow-2xl relative ${isLightTheme ? 'bg-white text-zinc-900' : 'bg-zinc-950 text-white'}`}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button onClick={onClose} className={`fixed top-8 right-8 z-[510] w-12 h-12 flex items-center justify-center rounded-full ${isLightTheme ? 'bg-zinc-900 text-white' : 'bg-white text-black'}`}>
+          <X size={20} />
+        </button>
+
+        <div className="px-8 md:px-16 py-24">
+          <div className="mb-20">
+            <span className="uppercase tracking-[0.4em] text-[10px] mb-4 block opacity-50">{project.year} — {project.category}</span>
+            <h2 className="text-4xl md:text-5xl font-extralight tracking-tighter mb-8 italic">{project.title}</h2>
+            <p className="text-lg leading-relaxed font-light opacity-80 mb-8">{project.description}</p>
+            <div className="flex flex-wrap gap-2">
+              {project.tags?.map(tag => (
+                <span key={tag} className="px-3 py-1 border border-current opacity-40 rounded-full text-[10px] uppercase tracking-widest">{tag}</span>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-12">
+            {project.details.map((img, i) => (
+              <div key={`detail-${project.id}-${i}`} className="relative group cursor-zoom-in" onClick={() => onImagePreview(img)}>
+                <img src={img} className="w-full rounded-sm shadow-lg transition-transform duration-700 group-hover:scale-[1.01]" loading="lazy" />
+                <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity"><Maximize2 size={16} /></div>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-32 pt-20 border-t border-current/10 flex justify-between items-center">
+              <div>
+                <p className="text-[10px] tracking-widest uppercase mb-2 opacity-30">Next Project</p>
+                <button onClick={onNext} className="text-2xl font-light italic hover:pl-2 transition-all">Explore More <ArrowRight className="inline ml-2" size={20} /></button>
+              </div>
+          </div>
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+};
+
+export default function App() {
+  const [selectedProject, setSelectedProject] = useState(null);
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [selectedVideo, setSelectedVideo] = useState(null); 
+  const [showAbout, setShowAbout] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [previewImage, setPreviewImage] = useState(null); 
+
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
+
+  useEffect(() => {
+    const isLocked = selectedProject || selectedVideo || showAbout || isMenuOpen || previewImage;
+    document.body.style.overflow = isLocked ? 'hidden' : 'unset';
+  }, [selectedProject, selectedVideo, showAbout, isMenuOpen, previewImage]);
+
+  const handleOpenProject = (project, index) => {
+    setSelectedProject(project);
+    setSelectedIndex(index);
+  };
+
+  const handleNextProject = () => {
+    const nextIndex = (selectedIndex + 1) % PROJECTS_DATA.length;
+    setSelectedProject(PROJECTS_DATA[nextIndex]);
+    setSelectedIndex(nextIndex);
+  };
+
+  const scrollToId = (id) => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    setIsMenuOpen(false);
+  };
+
+  return (
+    <div className="bg-black min-h-screen font-sans text-zinc-300 antialiased selection:bg-white selection:text-black">
+      <motion.div className="fixed top-0 left-0 right-0 h-[1px] bg-white z-[101] origin-left" style={{ scaleX }} />
+      
+      <nav className="fixed w-full z-[100] px-6 md:px-12 py-10 flex justify-between items-center mix-blend-difference text-white">
+        <button onClick={() => setShowAbout(true)} className="text-[10px] font-bold tracking-[0.2em] uppercase hover:italic transition-all">
+          LIU BINGQING / 刘秉卿
+        </button>
+        <button onClick={() => setIsMenuOpen(true)} className="flex flex-col gap-1.5 items-end group">
+          <div className="w-6 h-[1px] bg-white transition-all group-hover:w-10"></div>
+          <div className="w-10 h-[1px] bg-white transition-all group-hover:w-6"></div>
+        </button>
+      </nav>
+
+      <section id="hero" className="min-h-screen flex flex-col justify-center px-6 md:px-12">
+        <div className="max-w-[1400px] w-full mx-auto">
+          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-zinc-600 text-[10px] tracking-[0.8em] uppercase mb-16 font-light">Visual Designer</motion.p>
+          <motion.h1 initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 1 }} className="text-5xl md:text-[100px] leading-[0.95] font-extralight text-white tracking-tighter uppercase">
+            Crafting <br />
+            <span className="text-zinc-800 italic hover:text-zinc-600 transition-colors duration-700">Visual Stories</span> <br />
+            Through Design.
+          </motion.h1>
+          <ScrollingBanner />
+        </div>
+      </section>
+
+      <section id="video" className="py-32 px-6 md:px-12 bg-black border-t border-zinc-900">
+        <div className="max-w-[1400px] mx-auto">
+          <div className="mb-20">
+            <span className="text-zinc-700 text-[10px] uppercase tracking-[0.8em] mb-4 block">动态与叙事</span>
+            <h2 className="text-4xl md:text-6xl font-extralight italic text-white uppercase tracking-tighter">影像设计 / Showreel</h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
+            {VIDEOS_DATA.map(video => (
+              <div key={video.id} onClick={() => setSelectedVideo(video)} className="group cursor-pointer">
+                <div className="aspect-video bg-zinc-900 relative overflow-hidden rounded-sm border border-white/5 shadow-2xl">
+                   <img src={video.cover} className="w-full h-full object-cover grayscale brightness-50 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000" />
+                   <div className="absolute inset-0 flex items-center justify-center">
+                     <div className="w-16 h-16 rounded-full border border-white/20 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-all duration-500">
+                       <Play fill="currentColor" size={20} className="ml-1" />
+                     </div>
+                   </div>
+                </div>
+                <div className="mt-8 flex justify-between items-start">
+                  <div>
+                    <h3 className="text-2xl font-light text-white group-hover:italic transition-all tracking-tight">{video.title}</h3>
+                    <p className="text-zinc-600 text-[10px] uppercase tracking-widest mt-2">{video.category} — {video.year}</p>
+                  </div>
+                  <ArrowRight className="opacity-20 group-hover:opacity-100 transition-opacity" />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" className="py-32 px-6 md:px-12">
+        <div className="max-w-[1400px] mx-auto space-y-48">
+          {PROJECTS_DATA.map((project, index) => (
+            <motion.div key={`project-row-${project.id}`} initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-100px" }}
+              className={`flex flex-col md:flex-row gap-16 items-center ${index % 2 === 0 ? '' : 'md:flex-row-reverse'}`}
+            >
+              <div className="w-full md:w-3/5 group cursor-pointer overflow-hidden rounded-sm border border-white/5 shadow-2xl" onClick={() => handleOpenProject(project, index)}>
+                <img src={project.img} className="w-full grayscale brightness-75 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000" loading="lazy" />
+              </div>
+              <div className="w-full md:w-2/5">
+                 <span className="text-[10px] text-zinc-700 tracking-[0.5em] uppercase block mb-6">{project.year} — PROJECT 0{index + 1}</span>
+                 <h3 className="text-4xl md:text-5xl font-extralight text-white italic uppercase mb-8 tracking-tighter leading-tight">{project.title}</h3>
+                 <button onClick={() => handleOpenProject(project, index)} className="text-white flex items-center gap-4 group">
+                    <span className="text-[10px] uppercase tracking-[0.3em] font-light border-b border-zinc-800 pb-1 group-hover:border-white transition-colors">View Case Study</span>
+                    <ArrowRight size={16} className="group-hover:translate-x-2 transition-transform" />
+                 </button>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      <footer id="footer" className="bg-black pt-48 pb-20 px-6 md:px-12 border-t border-zinc-900">
+        <div className="max-w-[1400px] mx-auto flex flex-col md:flex-row justify-between items-end gap-16">
+          <div className="text-left">
+            <h2 className="text-6xl md:text-8xl font-extralight tracking-tighter text-white mb-10 italic">LET'S TALK.</h2>
+            <div className="space-y-4">
+              <a href="mailto:3342551414@qq.com" className="text-zinc-500 hover:text-white transition-colors text-xl tracking-widest block">3342551414@qq.com</a>
+              <p className="text-zinc-600 text-sm font-light">Available for freelance and collaborations.</p>
+            </div>
+          </div>
+          <div className="md:text-right w-full md:w-auto">
+            <div className="flex gap-8 mb-12 md:justify-end text-[10px] tracking-[0.3em] uppercase text-zinc-500">
+              <button onClick={() => scrollToId('hero')} className="hover:text-white transition-colors">Home</button>
+              <button onClick={() => scrollToId('projects')} className="hover:text-white transition-colors">Works</button>
+              <button onClick={() => setShowAbout(true)} className="hover:text-white transition-colors">About</button>
+            </div>
+            <p className="text-[10px] tracking-[0.4em] text-zinc-800 uppercase">© 2024 LIU BINGQING. 保留所有权利。</p>
+            <p className="text-[9px] tracking-[0.4em] text-zinc-900 uppercase mt-2 italic">Crafted with Design & AI</p>
+          </div>
+        </div>
+      </footer>
+
+      <AnimatePresence mode="wait">
+        {selectedProject && (
+          <ProjectModal 
+            key="project-modal"
+            project={selectedProject} 
+            onClose={() => setSelectedProject(null)} 
+            onNext={handleNextProject}
+            onImagePreview={setPreviewImage} 
+          />
+        )}
+        {selectedVideo && (
+          <motion.div key="video-modal" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[600] bg-black/98 flex items-center justify-center p-4" onClick={() => setSelectedVideo(null)}>
+            <button className="absolute top-8 right-8 text-white/50 hover:text-white"><X size={32} /></button>
+            <div className="w-full max-w-5xl aspect-video bg-zinc-900" onClick={e => e.stopPropagation()}>
+              <video src={selectedVideo.videoUrl} controls autoPlay preload="metadata" className="w-full h-full object-contain" />
+            </div>
+          </motion.div>
+        )}
+        {previewImage && <ImageLightbox src={previewImage} onClose={() => setPreviewImage(null)} />}
+        {isMenuOpen && (
+          <motion.div key="menu" initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }} transition={{ type: "spring", damping: 25 }} className="fixed inset-y-0 right-0 w-full md:w-80 bg-zinc-950 z-[400] p-12 border-l border-white/5 flex flex-col justify-between">
+            <button onClick={() => setIsMenuOpen(false)} className="self-end"><X size={24} /></button>
+            <nav className="flex flex-col gap-8 text-xs uppercase tracking-[0.4em]">
+              {['Hero', 'Video', 'Projects', 'Footer'].map(item => (
+                <button key={item} onClick={() => scrollToId(item.toLowerCase())} className="text-left hover:italic hover:text-white transition-all underline-offset-8 hover:underline">{item}</button>
+              ))}
+              <button onClick={() => { setShowAbout(true); setIsMenuOpen(false); }} className="text-left text-white italic">About Profile</button>
+            </nav>
+            <div className="text-[9px] text-zinc-800 tracking-widest uppercase">Liu Bingqing Portfolio</div>
+          </motion.div>
+        )}
+        {showAbout && (
+          <motion.div key="about" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[550] bg-zinc-950 overflow-y-auto">
+            <button onClick={() => setShowAbout(false)} className="fixed top-10 right-10 z-[560] w-12 h-12 border border-white/10 rounded-full flex items-center justify-center hover:bg-white hover:text-black transition-all"><X size={20} /></button>
+            <div className="max-w-4xl mx-auto py-32 px-8">
+              <div className="flex flex-col md:flex-row gap-16 items-start">
+                <div className="w-32 h-44 bg-zinc-900 flex-shrink-0 border border-white/5 rounded-sm overflow-hidden">
+                   <img src="https://github.com/lqing955-hash/portfolio-123/releases/download/v1.0/2.jpg" className="w-full h-full object-cover" />
+                </div>
+                <div>
+                  <h2 className="text-5xl font-extralight italic text-white mb-2">刘秉卿</h2>
+                  <p className="text-zinc-600 uppercase tracking-[0.4em] text-xs mb-10">Liu Bingqing / Visual Designer</p>
+                  <p className="text-lg font-light leading-loose text-zinc-400 mb-12">
+                    跨领域视觉创作者，致力于探索传统美学与 AI 前荒技术的交汇点。从摄影捕捉瞬时的清雅，到利用生成式 AI 构筑完整的影视叙事，不断挑战视觉表达的边界。
+                  </p>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-10 border-t border-white/5">
+                    <div className="space-y-4">
+                      <h4 className="text-zinc-700 uppercase tracking-widest text-[9px]">Contact</h4>
+                      <div className="flex items-center gap-3 text-xs font-light"><Mail size={14} /> 3342551414@qq.com</div>
+                      <div className="flex items-center gap-3 text-xs font-light"><MessageCircle size={14} /> LLL111222687</div>
+                    </div>
+                    <div className="space-y-4">
+                      <h4 className="text-zinc-700 uppercase tracking-widest text-[9px]">Location</h4>
+                      <div className="flex items-center gap-3 text-xs font-light"><MapPin size={14} /> Enshi, Hubei, China</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <div className="fixed inset-0 pointer-events-none opacity-[0.03] z-[300] bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
+    </div>
+  );
+}
+```
